@@ -155,3 +155,10 @@ Timestamp,Temperature (°C),TDS (ppm),ADC Value,Water Quality,Firebase Status
 2025-12-10 09:04:49,24.06,1599.40,494,Unacceptable,✓ Sent
 2025-12-10 09:04:49,24.06,1602.60,495,Unacceptable,✓ Sent
 2025-12-10 09:04:50,24.06,1599.40,494,Unacceptable,✓ Sent
+2025-12-10 09:04:52,24.06,1609.10,497,Unacceptable,✓ Sent
+2025-12-10 09:04:54,24.06,1596.20,493,Unacceptable,✓ Sent
+2025-12-10 09:04:55,24.06,1599.40,494,Unacceptable,✓ Sent
+2025-12-10 09:04:57,24.06,1609.10,497,Unacceptable,✓ Sent
+2025-12-10 09:04:59,24.06,1602.60,495,Unacceptable,✓ Sent
+2025-12-10 09:05:00,24.00,1604.70,495,Unacceptable,✓ Sent
+2025-12-10 09:05:04,24.00,1607.90,496,Unacceptable,✓ Sent
