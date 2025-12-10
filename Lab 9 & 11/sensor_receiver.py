@@ -111,42 +111,72 @@ def send_to_firebase(temp, tds, quality):
     return False
 
 def connect_serial(port, baud):
-    """Establish serial connection with error handling."""
+    """Establish serial connection with error handling and synchronization."""
     for attempt in range(MAX_RETRIES):
         try:
             ser = serial.Serial(port, baud, timeout=2)
-            time.sleep(1)  # Wait for Arduino to initialize
-            logger.info(f"Connected to {port} at {baud} baud")
-            return ser
+            time.sleep(1.5)  # Wait for Arduino to initialize
+            
+            # Flush any garbage data from buffer
+            ser.reset_input_buffer()
+            ser.reset_output_buffer()
+            
+            # Wait for READY signal from Arduino
+            logger.info("Waiting for Arduino sync signal...")
+            sync_timeout = time.time() + 5
+            while time.time() < sync_timeout:
+                if ser.in_waiting > 0:
+                    line = ser.readline().decode('utf-8', errors='ignore').strip()
+                    if "READY" in line:
+                        logger.info(f"Connected to {port} at {baud} baud - Arduino ready!")
+                        return ser
+            
+            logger.warning(f"Sync timeout on {port}, retrying...")
+            ser.close()
+            
         except serial.SerialException as e:
             logger.error(f"Connection attempt {attempt + 1}/{MAX_RETRIES} failed: {e}")
-            if attempt < MAX_RETRIES - 1:
-                time.sleep(RECONNECT_DELAY)
+        
+        if attempt < MAX_RETRIES - 1:
+            time.sleep(RECONNECT_DELAY)
     
     return None
 
 def parse_sensor_data(line):
-    """Parse comma-separated sensor data from Arduino."""
+    """Parse comma-separated sensor data from Arduino with robust error handling."""
     try:
-        parts = line.strip().split(',')
+        # Clean the line
+        line = line.strip()
+        if not line:
+            return None
+        
+        # Check for error marker
+        if line == "ERR" or "ERR" in line:
+            return None
+        
+        parts = line.split(',')
         if len(parts) != 3:
+            logger.debug(f"Expected 3 fields, got {len(parts)}: {line}")
             return None
         
         temp = float(parts[0])
         tds = float(parts[1])
-        raw_adc = int(parts[2])
+        raw_adc = int(float(parts[2]))  # Convert to float first in case of decimals
         
         # Validate ranges
         if temp < -50 or temp > 150:
-            logger.warning(f"Temperature out of range: {temp}")
+            logger.debug(f"Temperature out of range: {temp}")
             return None
         if tds < 0 or tds > 2000:
-            logger.warning(f"TDS out of range: {tds}")
+            logger.debug(f"TDS out of range: {tds}")
+            return None
+        if raw_adc < 0 or raw_adc > 1023:
+            logger.debug(f"ADC out of range: {raw_adc}")
             return None
         
         return (temp, tds, raw_adc)
     except (ValueError, IndexError) as e:
-        logger.debug(f"Parse error: {e}")
+        logger.debug(f"Parse error on line '{line}': {e}")
         return None
 
 def main():
@@ -168,6 +198,7 @@ def main():
     
     print("Connected!\n")
     error_count = 0
+    consecutive_errors = 0
     
     try:
         while True:
@@ -179,21 +210,18 @@ def main():
                     if not line:
                         continue
                     
-                    # Check for error state
-                    if "ERR" in line:
-                        logger.warning("Arduino sensor error detected")
-                        continue
-                    
                     # Parse sensor data
                     result = parse_sensor_data(line)
                     if result is None:
-                        error_count += 1
-                        if error_count > 10:
-                            logger.warning("Too many parse errors, may need to reconnect")
-                            error_count = 0
+                        consecutive_errors += 1
+                        if consecutive_errors > 15:  # Increased threshold
+                            logger.warning(f"Too many parse errors ({consecutive_errors}), attempting to resync...")
+                            # Flush buffer and wait for next READY
+                            ser.reset_input_buffer()
+                            consecutive_errors = 0
                         continue
                     
-                    error_count = 0
+                    consecutive_errors = 0  # Reset on successful parse
                     temp, tds, raw_adc = result
                     quality = get_water_quality(tds)
                     timestamp = datetime.now().strftime("%H:%M:%S")
@@ -209,6 +237,10 @@ def main():
             except UnicodeDecodeError:
                 logger.debug("Unicode decode error, skipping line")
                 continue
+            except Exception as e:
+                logger.error(f"Error in read loop: {e}")
+                consecutive_errors += 1
+                time.sleep(0.1)
     
     except KeyboardInterrupt:
         print("\n\nStopped by user.")

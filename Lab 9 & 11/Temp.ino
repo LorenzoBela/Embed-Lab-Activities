@@ -22,7 +22,8 @@ void setup() {
   Serial.begin(115200);  // Higher baud for RPi 5
   pinMode(TDS_PIN, INPUT);  // Explicitly set as input
   sensors.begin();
-  delay(500);  // Stabilize
+  delay(1000);  // Wait for RPi to detect serial port
+  Serial.println("READY");  // Send sync signal
 }
 
 void loop() {
@@ -48,14 +49,14 @@ void loop() {
   }
 
   // Optimized output: comma-separated values for efficient RPi 5 parsing
-  if (tempC != DEVICE_DISCONNECTED_C) {
+  if (tempC != DEVICE_DISCONNECTED_C && voltageTDS > 0) {
     Serial.print(tempC, 2);
     Serial.print(",");
     Serial.print(tds, 1);
     Serial.print(",");
-    Serial.println(rawTDS);
+    Serial.println(rawTDS);  // println ensures proper line ending
   } else {
-    Serial.println("ERR,ERR,ERR");
+    Serial.println("ERR");
   }
 
   delay(1000);
