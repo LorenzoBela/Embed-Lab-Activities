@@ -9,6 +9,7 @@ import serial
 import requests
 import time
 import logging
+import glob
 from datetime import datetime
 from threading import Thread
 
@@ -31,6 +32,55 @@ def get_water_quality(tds):
     elif tds < 250: return "Fair"
     elif tds < 500: return "Poor"
     else: return "Unacceptable"
+
+def find_serial_ports():
+    """Detect available serial ports."""
+    if __import__('platform').system() == 'Linux':
+        # Linux: check /dev/tty* ports
+        ports = glob.glob('/dev/tty[A-Za-z]*')
+    elif __import__('platform').system() == 'Darwin':
+        # macOS: check /dev/cu.* ports
+        ports = glob.glob('/dev/cu.*')
+    else:
+        # Windows: check COM ports
+        ports = ['COM%s' % (i + 1) for i in range(256)]
+        ports = [p for p in ports if serial.Serial(p, timeout=0.1).in_waiting is not None]
+    
+    return ports
+
+def detect_arduino_port(preferred_port=None):
+    """Automatically detect Arduino serial port."""
+    # Try preferred port first
+    if preferred_port:
+        try:
+            ser = serial.Serial(preferred_port, BAUD, timeout=1)
+            time.sleep(0.5)
+            ser.close()
+            logger.info(f"Detected Arduino on {preferred_port}")
+            return preferred_port
+        except:
+            logger.warning(f"Preferred port {preferred_port} not available")
+    
+    # Try common Arduino ports
+    arduino_ports = ['/dev/ttyUSB0', '/dev/ttyUSB1', '/dev/ttyACM0', '/dev/ttyACM1', 
+                     'COM3', 'COM4', 'COM5', 'COM6']
+    
+    for port in arduino_ports:
+        try:
+            logger.debug(f"Trying port {port}...")
+            ser = serial.Serial(port, BAUD, timeout=0.5)
+            time.sleep(0.5)
+            ser.close()
+            logger.info(f"Found Arduino on {port}")
+            return port
+        except:
+            continue
+    
+    # List all available ports for user reference
+    available = find_serial_ports()
+    logger.error(f"Could not find Arduino. Available ports: {available}")
+    
+    return None
 
 def send_to_firebase(temp, tds, quality):
     """Send sensor data to Firebase with retry logic."""
@@ -103,9 +153,15 @@ def main():
     print("=" * 60)
     print("  ARDUINO SENSOR MONITOR + FIREBASE (RPi 5 Optimized)")
     print("=" * 60)
-    logger.info(f"Connecting to {PORT}...")
     
-    ser = connect_serial(PORT, BAUD)
+    # Auto-detect port
+    detected_port = detect_arduino_port(PORT)
+    if not detected_port:
+        return
+    
+    logger.info(f"Connecting to {detected_port}...")
+    
+    ser = connect_serial(detected_port, BAUD)
     if not ser:
         logger.error("Failed to connect to Arduino")
         return
