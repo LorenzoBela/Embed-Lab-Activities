@@ -10,12 +10,30 @@ import requests
 import time
 import logging
 import glob
+import csv
+import os
 from datetime import datetime
 from threading import Thread
 
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
+
+# Data history configuration
+HISTORY_DIR = "sensor_history"
+HISTORY_FILE = os.path.join(HISTORY_DIR, f"sensor_data_{datetime.now().strftime('%Y%m%d')}.csv")
+
+# Ensure history directory exists
+if not os.path.exists(HISTORY_DIR):
+    os.makedirs(HISTORY_DIR)
+    logger.info(f"Created history directory: {HISTORY_DIR}")
+
+# Initialize CSV file with headers if it doesn't exist
+if not os.path.exists(HISTORY_FILE):
+    with open(HISTORY_FILE, 'w', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['Timestamp', 'Temperature (°C)', 'TDS (ppm)', 'ADC Value', 'Water Quality', 'Firebase Status'])
+    logger.info(f"Created new history file: {HISTORY_FILE}")
 
 # Config
 PORT = '/dev/ttyUSB0'  # or '/dev/ttyACM0'
@@ -84,17 +102,26 @@ def detect_arduino_port(preferred_port=None):
 
 def send_to_firebase(temp, tds, quality):
     """Send sensor data to Firebase with retry logic."""
+    timestamp = datetime.now().isoformat()
     data = {
         "temperature": temp,
         "tds": tds,
         "quality": quality,
-        "timestamp": datetime.now().isoformat()
+        "timestamp": timestamp
     }
     
     for attempt in range(MAX_RETRIES):
         try:
-            response = requests.put(
-                f"{FIREBASE_URL}/sensor_data.json", 
+            # Send current reading (overwrites latest)
+            requests.put(
+                f"{FIREBASE_URL}/sensor_data/current.json", 
+                json=data, 
+                timeout=FIREBASE_TIMEOUT
+            )
+            
+            # Send to history log (appends with timestamp key)
+            response = requests.post(
+                f"{FIREBASE_URL}/sensor_history.json", 
                 json=data, 
                 timeout=FIREBASE_TIMEOUT
             )
@@ -109,6 +136,17 @@ def send_to_firebase(temp, tds, quality):
             time.sleep(0.5)
     
     return False
+
+def log_to_history(temp, tds, raw_adc, quality, firebase_status):
+    """Log sensor data to CSV history file."""
+    try:
+        with open(HISTORY_FILE, 'a', newline='') as f:
+            writer = csv.writer(f)
+            timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            status = "✓ Sent" if firebase_status else "✗ Failed"
+            writer.writerow([timestamp, f"{temp:.2f}", f"{tds:.2f}", raw_adc, quality, status])
+    except Exception as e:
+        logger.error(f"Failed to write to history file: {e}")
 
 def connect_serial(port, baud):
     """Establish serial connection with error handling and synchronization."""
@@ -229,6 +267,9 @@ def main():
                     # Send to Firebase
                     sent = send_to_firebase(temp, tds, quality)
                     status = "✓" if sent else "✗"
+                    
+                    # Log to history file
+                    log_to_history(temp, tds, raw_adc, quality, sent)
                     
                     print(f"[{timestamp}] Temp: {temp:6.2f}°C | TDS: {tds:7.2f} ppm | {quality:12} | ADC: {raw_adc:4} | Firebase: {status}")
                 
