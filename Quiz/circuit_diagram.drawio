@@ -1,0 +1,527 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Circuit Diagram" id="circuit">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="Smart Greenhouse System - Circuit/Wiring Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="600" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== RASPBERRY PI ==================== -->
+        <mxCell id="rpi_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=3" vertex="1" parent="1">
+          <mxGeometry x="520" y="120" width="360" height="500" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="rpi_title" value="RASPBERRY PI 5" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=16;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="620" y="130" width="160" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- GPIO Header -->
+        <mxCell id="gpio_header" value="40-PIN GPIO HEADER" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="620" y="165" width="160" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Left Column Pins -->
+        <mxCell id="pin1" value="3.3V" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="190" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin3" value="GPIO2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="540" y="215" width="60" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin5" value="GPIO3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="540" y="235" width="60" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin7" value="GPIO4" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="255" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin9" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="280" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin11" value="GPIO17" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="305" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin13" value="GPIO27" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="330" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin15" value="GPIO22" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="355" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin17" value="3.3V" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="380" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin19" value="GPIO10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="405" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin21" value="GPIO9" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="430" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin23" value="GPIO11" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="455" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin25" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="540" y="480" width="60" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Right Column Pins -->
+        <mxCell id="pin2" value="5V" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="800" y="190" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin4" value="5V" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="800" y="215" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin6" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="800" y="240" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin8" value="GPIO14" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="800" y="265" width="60" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin10" value="GPIO15" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="800" y="285" width="60" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin14" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="800" y="330" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin20" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="800" y="405" width="60" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin24" value="GPIO8" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="800" y="455" width="60" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- Pin Labels -->
+        <mxCell id="lbl1" value="Pin 1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="605" y="192" width="30" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl2" value="Pin 2" style="text;html=1;strokeColor=none;fillColor=none;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="765" y="192" width="30" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl7" value="Pin 7" style="text;html=1;strokeColor=none;fillColor=none;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="605" y="260" width="30" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl11" value="Pin 11" style="text;html=1;strokeColor=none;fillColor=none;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="605" y="310" width="35" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl13" value="Pin 13" style="text;html=1;strokeColor=none;fillColor=none;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="605" y="335" width="35" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="lbl15" value="Pin 15" style="text;html=1;strokeColor=none;fillColor=none;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="605" y="360" width="35" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== DHT22 SENSOR ==================== -->
+        <mxCell id="dht22_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="120" y="180" width="150" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_title" value="DHT22 SENSOR" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="145" y="190" width="100" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_icon" value="🌡️" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=28" vertex="1" parent="1">
+          <mxGeometry x="165" y="210" width="60" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_vcc" value="VCC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="130" y="260" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_data" value="DATA" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="175" y="260" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_gnd" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="220" y="260" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_desc" value="Temperature &amp;&#xa;Humidity" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="145" y="285" width="100" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== MCP3008 ADC ==================== -->
+        <mxCell id="mcp_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="120" y="380" width="150" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_title" value="MCP3008 ADC" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="145" y="390" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- MCP3008 Pins Left -->
+        <mxCell id="mcp_ch0" value="CH0" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="125" y="420" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_ch1" value="CH1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="125" y="440" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_dgnd" value="DGND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="125" y="500" width="40" height="18" as="geometry"/>
+        </mxCell>
+        
+        <!-- MCP3008 Pins Right -->
+        <mxCell id="mcp_vdd" value="VDD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="420" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_vref" value="VREF" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="440" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_agnd" value="AGND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="460" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_clk" value="CLK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="480" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_dout" value="DOUT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="500" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_din" value="DIN" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="520" width="40" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_cs" value="CS" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="225" y="540" width="40" height="18" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== SENSORS ==================== -->
+        <mxCell id="soil_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="60" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="soil_title" value="Soil&#xa;Sensor" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="45" y="465" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="soil_icon" value="🌱" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18" vertex="1" parent="1">
+          <mxGeometry x="55" y="495" width="30" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="ldr_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="60" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ldr_title" value="LDR&#xa;Light" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="45" y="555" width="50" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ldr_icon" value="☀️" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=18" vertex="1" parent="1">
+          <mxGeometry x="55" y="585" width="30" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== RELAY MODULE ==================== -->
+        <mxCell id="relay_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="960" y="250" width="160" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_title" value="RELAY MODULE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="985" y="260" width="110" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="relay_vcc" value="VCC" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="970" y="290" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_gnd" value="GND" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="1015" y="290" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_in1" value="IN1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="1060" y="290" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_in2" value="IN2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="970" y="320" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_in3" value="IN3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="1015" y="320" width="40" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="relay_no1" value="NO1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="970" y="360" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_no2" value="NO2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="1015" y="360" width="40" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_no3" value="NO3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="1060" y="360" width="40" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="relay_pump_lbl" value="Pump" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="970" y="380" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_fan_lbl" value="Fan" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="1015" y="380" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_light_lbl" value="Light" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="1060" y="380" width="40" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== ACTUATORS ==================== -->
+        <mxCell id="pump_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1180" y="250" width="80" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="pump_title" value="💧 PUMP" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1185" y="265" width="70" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="fan_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1180" y="320" width="80" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="fan_title" value="🌀 FAN" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1185" y="335" width="70" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="light_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2" vertex="1" parent="1">
+          <mxGeometry x="1180" y="390" width="80" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="light_title" value="💡 LIGHT" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="1185" y="405" width="70" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== WIRES/CONNECTIONS ==================== -->
+        
+        <!-- DHT22 to RPi -->
+        <mxCell id="wire_dht_vcc" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#f8cecc;exitX=0.5;exitY=1;entryX=0;entryY=0.5" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150" y="280" as="sourcePoint"/>
+            <mxPoint x="540" y="202" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="150" y="340"/>
+              <mxPoint x="320" y="340"/>
+              <mxPoint x="320" y="202"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_dht_data" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6c8ebf" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="195" y="280" as="sourcePoint"/>
+            <mxPoint x="540" y="267" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="195" y="345"/>
+              <mxPoint x="340" y="345"/>
+              <mxPoint x="340" y="267"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_dht_gnd" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#666666" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="280" as="sourcePoint"/>
+            <mxPoint x="800" y="252" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="240" y="350"/>
+              <mxPoint x="350" y="350"/>
+              <mxPoint x="350" y="160"/>
+              <mxPoint x="890" y="160"/>
+              <mxPoint x="890" y="252"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- MCP3008 SPI Connections -->
+        <mxCell id="wire_mcp_clk" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#d79b00" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="489" as="sourcePoint"/>
+            <mxPoint x="540" y="467" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="400" y="489"/>
+              <mxPoint x="400" y="467"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_mcp_miso" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#d79b00" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="509" as="sourcePoint"/>
+            <mxPoint x="540" y="442" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="420" y="509"/>
+              <mxPoint x="420" y="442"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_mcp_mosi" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#d79b00" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="529" as="sourcePoint"/>
+            <mxPoint x="540" y="417" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="440" y="529"/>
+              <mxPoint x="440" y="417"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_mcp_cs" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#d79b00" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="265" y="549" as="sourcePoint"/>
+            <mxPoint x="800" y="467" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="460" y="549"/>
+              <mxPoint x="460" y="600"/>
+              <mxPoint x="890" y="600"/>
+              <mxPoint x="890" y="467"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Soil/LDR to MCP3008 -->
+        <mxCell id="wire_soil" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6c8ebf" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="490" as="sourcePoint"/>
+            <mxPoint x="125" y="429" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="110" y="490"/>
+              <mxPoint x="110" y="429"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_ldr" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#6c8ebf" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="580" as="sourcePoint"/>
+            <mxPoint x="125" y="449" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="105" y="580"/>
+              <mxPoint x="105" y="449"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Relay Connections -->
+        <mxCell id="wire_relay_vcc" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#f8cecc" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="860" y="202" as="sourcePoint"/>
+            <mxPoint x="990" y="290" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="930" y="202"/>
+              <mxPoint x="930" y="280"/>
+              <mxPoint x="990" y="280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_relay_in1" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#9673a6" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="317" as="sourcePoint"/>
+            <mxPoint x="1080" y="290" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="700" y="317"/>
+              <mxPoint x="700" y="230"/>
+              <mxPoint x="1080" y="230"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_relay_in2" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#9673a6" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="342" as="sourcePoint"/>
+            <mxPoint x="990" y="320" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="720" y="342"/>
+              <mxPoint x="720" y="225"/>
+              <mxPoint x="950" y="225"/>
+              <mxPoint x="950" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_relay_in3" value="" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#9673a6" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="367" as="sourcePoint"/>
+            <mxPoint x="1035" y="320" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="740" y="367"/>
+              <mxPoint x="740" y="220"/>
+              <mxPoint x="1130" y="220"/>
+              <mxPoint x="1130" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Relay to Actuators -->
+        <mxCell id="wire_pump" value="" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#b85450" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1010" y="370" as="sourcePoint"/>
+            <mxPoint x="1180" y="280" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1150" y="370"/>
+              <mxPoint x="1150" y="280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_fan" value="" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#b85450" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1055" y="370" as="sourcePoint"/>
+            <mxPoint x="1180" y="350" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1160" y="370"/>
+              <mxPoint x="1160" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="wire_light" value="" style="endArrow=none;html=1;strokeWidth=3;strokeColor=#b85450" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1100" y="370" as="sourcePoint"/>
+            <mxPoint x="1180" y="420" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="1170" y="370"/>
+              <mxPoint x="1170" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="450" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_title" value="WIRING COLOR LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="170" y="690" width="180" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_red" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="1">
+          <mxGeometry x="60" y="720" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_red_txt" value="Power (3.3V/5V)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="105" y="718" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_black" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#666666;strokeColor=#333333" vertex="1" parent="1">
+          <mxGeometry x="60" y="740" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_black_txt" value="Ground (GND)" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="105" y="738" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_blue" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6c8ebf;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="60" y="760" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_blue_txt" value="Sensor Data" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="105" y="758" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_orange" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d79b00;strokeColor=#d79b00" vertex="1" parent="1">
+          <mxGeometry x="250" y="720" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_orange_txt" value="SPI Bus" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="295" y="718" width="80" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_purple" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#9673a6;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="250" y="740" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_purple_txt" value="GPIO Control" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="295" y="738" width="80" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_darkred" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#b85450;strokeColor=#b85450" vertex="1" parent="1">
+          <mxGeometry x="250" y="760" width="40" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_darkred_txt" value="Relay Output" style="text;html=1;strokeColor=none;fillColor=none;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="295" y="758" width="80" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Connection Summary -->
+        <mxCell id="summary_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="520" y="680" width="400" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="summary_title" value="KEY CONNECTIONS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="640" y="690" width="160" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="summary_text" value="GPIO4 → DHT22 DATA&#xa;GPIO8 → MCP3008 CS (SPI)&#xa;GPIO9 → MCP3008 MISO&#xa;GPIO10 → MCP3008 MOSI&#xa;GPIO11 → MCP3008 CLK&#xa;GPIO17 → Relay IN1 (Pump)&#xa;GPIO27 → Relay IN2 (Fan)&#xa;GPIO22 → Relay IN3 (Light)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=11;fontFamily=Courier New;spacingLeft=10" vertex="1" parent="1">
+          <mxGeometry x="540" y="715" width="200" height="100" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

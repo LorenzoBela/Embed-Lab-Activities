@@ -1,0 +1,163 @@
+============================================================
+SMART GREENHOUSE SYSTEM - CIRCUIT WIRING GUIDE
+============================================================
+Use this guide to build the circuit in Tinkercad or Fritzing
+
+============================================================
+COMPONENTS LIST
+============================================================
+1x Raspberry Pi (use Pi 3/4 in Tinkercad)
+1x DHT22 Temperature/Humidity Sensor (or DHT11)
+1x MCP3008 ADC (8-channel SPI)
+1x Soil Moisture Sensor (Analog)
+1x Photoresistor (LDR)
+1x 10kΩ Resistor (for LDR voltage divider)
+3x Relay Module or 3x individual relays
+1x DC Motor (represents Water Pump)
+1x DC Motor (represents Fan)
+1x LED (represents Grow Light)
+1x Breadboard
+Jumper Wires
+
+============================================================
+STEP-BY-STEP WIRING INSTRUCTIONS
+============================================================
+
+STEP 1: DHT22 SENSOR
+--------------------
+DHT22 Pin 1 (VCC)  --> Raspberry Pi Pin 1 (3.3V)
+DHT22 Pin 2 (DATA) --> Raspberry Pi Pin 7 (GPIO4)
+DHT22 Pin 3 (NC)   --> Not Connected
+DHT22 Pin 4 (GND)  --> Raspberry Pi Pin 6 (GND)
+
+STEP 2: MCP3008 ADC (SPI Connection)
+------------------------------------
+MCP3008 Pin 16 (VDD)  --> Raspberry Pi Pin 17 (3.3V)
+MCP3008 Pin 15 (VREF) --> Raspberry Pi Pin 17 (3.3V)
+MCP3008 Pin 14 (AGND) --> Raspberry Pi Pin 20 (GND)
+MCP3008 Pin 13 (CLK)  --> Raspberry Pi Pin 23 (GPIO11/SCLK)
+MCP3008 Pin 12 (DOUT) --> Raspberry Pi Pin 21 (GPIO9/MISO)
+MCP3008 Pin 11 (DIN)  --> Raspberry Pi Pin 19 (GPIO10/MOSI)
+MCP3008 Pin 10 (CS)   --> Raspberry Pi Pin 24 (GPIO8/CE0)
+MCP3008 Pin 9 (DGND)  --> Raspberry Pi Pin 20 (GND)
+
+STEP 3: SOIL MOISTURE SENSOR
+----------------------------
+Soil Sensor VCC --> Raspberry Pi 3.3V
+Soil Sensor GND --> Raspberry Pi GND
+Soil Sensor AO  --> MCP3008 Pin 1 (CH0)
+
+STEP 4: LDR LIGHT SENSOR (Voltage Divider)
+------------------------------------------
+LDR Leg 1 --> Raspberry Pi 3.3V
+LDR Leg 2 --> Junction Point A
+
+10kΩ Resistor Leg 1 --> Junction Point A
+10kΩ Resistor Leg 2 --> Raspberry Pi GND
+
+Junction Point A --> MCP3008 Pin 2 (CH1)
+
+    3.3V
+     |
+    LDR
+     |
+     +-----> MCP3008 CH1
+     |
+   10kΩ
+     |
+    GND
+
+STEP 5: RELAY MODULE
+--------------------
+Relay VCC --> Raspberry Pi Pin 2 or 4 (5V)
+Relay GND --> Raspberry Pi Pin 9 or 14 (GND)
+Relay IN1 --> Raspberry Pi Pin 11 (GPIO17) - Water Pump
+Relay IN2 --> Raspberry Pi Pin 13 (GPIO27) - Fan
+Relay IN3 --> Raspberry Pi Pin 15 (GPIO22) - Grow Light
+
+STEP 6: ACTUATORS (via Relay NO contacts)
+-----------------------------------------
+Water Pump:
+  - Relay 1 COM --> External 12V Power Supply (+)
+  - Relay 1 NO  --> Pump (+)
+  - Pump (-)    --> External Power Supply (-)
+
+Ventilation Fan:
+  - Relay 2 COM --> External 12V Power Supply (+)
+  - Relay 2 NO  --> Fan (+)
+  - Fan (-)     --> External Power Supply (-)
+
+Grow Light:
+  - Relay 3 COM --> External 12V Power Supply (+)
+  - Relay 3 NO  --> Light (+)
+  - Light (-)   --> External Power Supply (-)
+
+============================================================
+RASPBERRY PI GPIO PINOUT REFERENCE
+============================================================
+
+        3V3 (1)  (2)  5V      <-- Power for relay
+        GPIO2 (3)  (4)  5V
+        GPIO3 (5)  (6)  GND    <-- DHT22 GND
+ DHT22> GPIO4 (7)  (8)  GPIO14
+            GND (9)  (10) GPIO15
+ Pump>  GPIO17 (11) (12) GPIO18
+  Fan>  GPIO27 (13) (14) GND    <-- Relay GND
+Light>  GPIO22 (15) (16) GPIO23
+           3V3 (17) (18) GPIO24
+  MOSI> GPIO10 (19) (20) GND    <-- MCP3008 GND
+  MISO> GPIO9  (21) (22) GPIO25
+  SCLK> GPIO11 (23) (24) GPIO8  <-- CS/CE0
+           GND (25) (26) GPIO7
+        GPIO0  (27) (28) GPIO1
+        GPIO5  (29) (30) GND
+        GPIO6  (31) (32) GPIO12
+        GPIO13 (33) (34) GND
+        GPIO19 (35) (36) GPIO16
+        GPIO26 (37) (38) GPIO20
+           GND (39) (40) GPIO21
+
+============================================================
+TINKERCAD SPECIFIC NOTES
+============================================================
+1. Tinkercad may not have exact parts - use equivalents:
+   - Use "Temperature Sensor [TMP36]" or DHT11 for DHT22
+   - Use "Photoresistor" for LDR
+   - Use "DC Motor" for pump and fan
+   - Use "LED" for grow light
+   
+2. For MCP3008, you may need to:
+   - Use a generic IC chip, OR
+   - Simulate with Arduino's analog inputs, OR
+   - Skip ADC and use digital sensors
+
+3. Tinkercad has Arduino but limited Raspberry Pi support
+   - Consider using Arduino Uno as controller for simulation
+   - Pin mapping would differ for Arduino
+
+============================================================
+CONNECTION SUMMARY TABLE
+============================================================
+| From              | To                  | Wire Color |
+|-------------------|---------------------|------------|
+| RPi 3.3V (Pin 1)  | DHT22 VCC           | Red        |
+| RPi GND (Pin 6)   | DHT22 GND           | Black      |
+| RPi GPIO4 (Pin 7) | DHT22 DATA          | Yellow     |
+| RPi 3.3V (Pin 17) | MCP3008 VDD         | Red        |
+| RPi 3.3V (Pin 17) | MCP3008 VREF        | Red        |
+| RPi GND (Pin 20)  | MCP3008 AGND        | Black      |
+| RPi GND (Pin 20)  | MCP3008 DGND        | Black      |
+| RPi GPIO11 (23)   | MCP3008 CLK         | Orange     |
+| RPi GPIO9 (21)    | MCP3008 DOUT        | Blue       |
+| RPi GPIO10 (19)   | MCP3008 DIN         | Green      |
+| RPi GPIO8 (24)    | MCP3008 CS          | Purple     |
+| Soil Sensor AO    | MCP3008 CH0         | Yellow     |
+| LDR Junction      | MCP3008 CH1         | Yellow     |
+| RPi 5V (Pin 2)    | Relay VCC           | Red        |
+| RPi GND (Pin 14)  | Relay GND           | Black      |
+| RPi GPIO17 (11)   | Relay IN1           | White      |
+| RPi GPIO27 (13)   | Relay IN2           | Gray       |
+| RPi GPIO22 (15)   | Relay IN3           | Brown      |
+
+============================================================
+

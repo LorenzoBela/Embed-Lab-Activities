@@ -1,0 +1,156 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="DFD Level 0" id="dfd0">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="Smart Greenhouse System - Data Flow Diagram (Level 0 - Context Diagram)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="200" y="20" width="700" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== EXTERNAL ENTITIES ==================== -->
+        
+        <!-- Environmental Sensors (External Entity) -->
+        <mxCell id="sensors" value="Environmental&#xa;Sensors" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="200" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Actuators (External Entity) -->
+        <mxCell id="actuators" value="Actuators&#xa;(Pump, Fan, Light)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="880" y="200" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Local Database (External Entity) -->
+        <mxCell id="local_db" value="MariaDB&#xa;Local Database" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="480" y="500" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- Firebase Cloud (External Entity) -->
+        <mxCell id="firebase" value="Firebase&#xa;Cloud Platform" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="500" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- User/Administrator (External Entity) -->
+        <mxCell id="user" value="User /&#xa;Administrator" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="880" y="500" width="140" height="80" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== MAIN PROCESS ==================== -->
+        <mxCell id="main_process" value="0&#xa;&#xa;Smart Greenhouse&#xa;Monitoring &amp;&#xa;Control System" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="420" y="180" width="260" height="140" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== DATA FLOWS ==================== -->
+        
+        <!-- Sensors to Process -->
+        <mxCell id="flow1" value="Sensor Readings&#xa;(temp, humidity,&#xa;soil moisture, light)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;entryX=0;entryY=0.5" edge="1" parent="1" source="sensors" target="main_process">
+          <mxGeometry x="-0.2" y="20" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Process to Actuators -->
+        <mxCell id="flow2" value="Control Signals&#xa;(ON/OFF commands)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;exitX=1;exitY=0.5" edge="1" parent="1" source="main_process" target="actuators">
+          <mxGeometry x="-0.2" y="-20" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Process to Local DB (Store) -->
+        <mxCell id="flow3" value="Store Sensor Data&#xa;&amp; Actuator Logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0" edge="1" parent="1" source="main_process" target="local_db">
+          <mxGeometry x="-0.3" y="15" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Local DB to Process (Retrieve) -->
+        <mxCell id="flow4" value="Retrieve Thresholds&#xa;&amp; Historical Data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;exitX=1;exitY=0;entryX=0.8;entryY=1;dashed=1" edge="1" parent="1" source="local_db" target="main_process">
+          <mxGeometry x="0.2" y="-15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="500"/>
+              <mxPoint x="700" y="380"/>
+              <mxPoint x="628" y="380"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Process to Firebase -->
+        <mxCell id="flow5" value="Sync Data&#xa;to Cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;exitX=0;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=8 8" edge="1" parent="1" source="main_process" target="firebase">
+          <mxGeometry x="0.3" y="-15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="400"/>
+              <mxPoint x="150" y="400"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Firebase to User -->
+        <mxCell id="flow6" value="Remote&#xa;Monitoring Data" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;dashed=1;dashPattern=8 8" edge="1" parent="1" source="firebase" target="user">
+          <mxGeometry x="-0.5" y="15" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- User to Process (Threshold Config) -->
+        <mxCell id="flow7" value="Threshold&#xa;Configuration" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;fontSize=11;exitX=0;exitY=0;entryX=1;entryY=1;dashed=1" edge="1" parent="1" source="user" target="main_process">
+          <mxGeometry x="0.3" y="15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="500"/>
+              <mxPoint x="800" y="380"/>
+              <mxPoint x="650" y="380"/>
+            </Array>
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="80" y="680" width="450" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_title" value="LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="260" y="685" width="100" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_rect" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="100" y="720" width="40" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_rect_text" value="External Entity" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="150" y="720" width="120" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_circle" value="0" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="100" y="755" width="40" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg_circle_text" value="Process" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="150" y="755" width="120" height="30" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_solid" value="" style="endArrow=classic;html=1;strokeWidth=2" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="732" as="sourcePoint"/>
+            <mxPoint x="370" y="732" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_solid_text" value="Data Flow (Local)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="380" y="720" width="130" height="25" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg_dashed" value="" style="endArrow=classic;html=1;strokeWidth=2;dashed=1;dashPattern=8 8" edge="1" parent="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="300" y="770" as="sourcePoint"/>
+            <mxPoint x="370" y="770" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="leg_dashed_text" value="Data Flow (Network)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12" vertex="1" parent="1">
+          <mxGeometry x="380" y="755" width="130" height="30" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

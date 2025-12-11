@@ -1,0 +1,374 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Block Diagram Level 1" id="block1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        
+        <!-- Title -->
+        <mxCell id="title" value="Smart Greenhouse System - Block Diagram (Level 1 - Detailed)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="350" y="15" width="700" height="35" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="subtitle" value="Internal System Architecture &amp; Component Details" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=2" vertex="1" parent="1">
+          <mxGeometry x="450" y="45" width="500" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== INPUT SENSORS SECTION ==================== -->
+        <mxCell id="sensor_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="200" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sensor_title" value="INPUT SENSORS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="80" y="105" width="120" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- DHT22 -->
+        <mxCell id="dht22" value="DHT22&#xa;Sensor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_out1" value="Temperature" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="165" y="145" width="70" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="dht22_out2" value="Humidity" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="165" y="165" width="70" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- Soil Moisture -->
+        <mxCell id="soil_sensor" value="Soil Moisture&#xa;Sensor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="60" y="210" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="soil_out" value="Analog Signal" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="165" y="225" width="70" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- LDR -->
+        <mxCell id="ldr_sensor" value="LDR Light&#xa;Sensor" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="60" y="280" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="ldr_out" value="Analog Signal" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="165" y="295" width="70" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- MCP3008 ADC -->
+        <mxCell id="mcp3008" value="MCP3008&#xa;ADC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="60" y="360" width="100" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="mcp_label" value="8-Ch 10-bit&#xa;SPI Interface" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="165" y="365" width="70" height="30" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== RASPBERRY PI SECTION ==================== -->
+        <mxCell id="rpi_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=3" vertex="1" parent="1">
+          <mxGeometry x="320" y="100" width="440" height="460" as="geometry"/>
+        </mxCell>
+        <mxCell id="rpi_title" value="RASPBERRY PI 5 - MAIN CONTROLLER" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="105" width="280" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- GPIO Interface -->
+        <mxCell id="gpio" value="GPIO&#xa;Interface" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="340" y="145" width="90" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="gpio_pins" value="• Digital I/O&#xa;• SPI Bus&#xa;• PWM" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="345" y="200" width="80" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- Sensor Reader Module -->
+        <mxCell id="sensor_reader" value="Sensor&#xa;Reader&#xa;Module" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="460" y="145" width="80" height="55" as="geometry"/>
+        </mxCell>
+        
+        <!-- Decision Logic -->
+        <mxCell id="decision" value="Decision&#xa;Logic&#xa;Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="570" y="145" width="80" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="decision_desc" value="Threshold&#xa;Comparison" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="570" y="200" width="80" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- Actuator Controller -->
+        <mxCell id="actuator_ctrl" value="Actuator&#xa;Controller" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="670" y="145" width="80" height="55" as="geometry"/>
+        </mxCell>
+        
+        <!-- Python Application Box -->
+        <mxCell id="python_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="340" y="250" width="410" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="python_title" value="PYTHON APPLICATION (smart_greenhouse.py)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="400" y="255" width="290" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="mod_sensor" value="SensorReading&#xa;Class" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="350" y="285" width="85" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_actuator" value="ActuatorState&#xa;Class" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="445" y="285" width="85" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_gpio" value="GPIOController&#xa;Class" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="540" y="285" width="85" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_db" value="DatabaseMgr&#xa;Class" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="350" y="330" width="85" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_firebase" value="FirebaseSync&#xa;Class" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="445" y="330" width="85" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="mod_main" value="SmartGreenhouse&#xa;Main Class" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#333333;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="540" y="330" width="100" height="35" as="geometry"/>
+        </mxCell>
+        
+        <!-- Configuration -->
+        <mxCell id="config" value="config.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="655" y="285" width="80" height="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="config_desc" value="GPIO Pins&#xa;Thresholds&#xa;Settings" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="655" y="320" width="80" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- Database Layer -->
+        <mxCell id="db_layer" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="340" y="390" width="200" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="db_title" value="LOCAL DATABASE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="380" y="395" width="120" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="mariadb" value="MariaDB" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="355" y="420" width="80" height="60" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="tbl1" value="sensor_readings" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="445" y="420" width="85" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl2" value="actuator_logs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="445" y="445" width="85" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl3" value="thresholds" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="445" y="470" width="85" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="tbl4" value="sync_queue" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="445" y="495" width="85" height="20" as="geometry"/>
+        </mxCell>
+        
+        <!-- Cloud Sync Layer -->
+        <mxCell id="cloud_layer" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="560" y="390" width="190" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="cloud_title" value="CLOUD SYNC" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="610" y="395" width="90" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="firebase" value="Firebase&#xa;RTDB" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="580" y="420" width="100" height="60" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="sync_features" value="• Real-time Sync&#xa;• Offline Queue&#xa;• Retry Logic&#xa;• Remote Access" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="680" y="425" width="80" height="60" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="dashboard" value="Web&#xa;Dashboard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="595" y="490" width="70" height="40" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== OUTPUT ACTUATORS SECTION ==================== -->
+        <mxCell id="actuator_group" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="840" y="100" width="200" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="actuator_title" value="OUTPUT ACTUATORS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="870" y="105" width="140" height="25" as="geometry"/>
+        </mxCell>
+        
+        <!-- Relay Module -->
+        <mxCell id="relay_mod" value="3-Channel&#xa;Relay Module" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="860" y="145" width="100" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="relay_pins" value="GPIO 17, 27, 22" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="865" y="190" width="90" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- Water Pump -->
+        <mxCell id="pump" value="Water&#xa;Pump" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="970" y="145" width="60" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="pump_cond" value="ON: Soil &lt; 30%" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="960" y="192" width="80" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- Fan -->
+        <mxCell id="fan" value="Ventilation&#xa;Fan" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="860" y="230" width="80" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="fan_cond" value="ON: Temp &gt; 30°C" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="855" y="277" width="90" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- Grow Light -->
+        <mxCell id="light" value="Grow&#xa;Light" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="960" y="230" width="60" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="light_cond" value="ON: Light &lt; 200 lux" style="text;html=1;strokeColor=none;fillColor=none;align=center;fontSize=8" vertex="1" parent="1">
+          <mxGeometry x="945" y="277" width="90" height="15" as="geometry"/>
+        </mxCell>
+        
+        <!-- Power Supply -->
+        <mxCell id="power" value="External&#xa;Power Supply&#xa;(5V/12V)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="880" y="320" width="90" height="55" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== USER SECTION ==================== -->
+        <mxCell id="user_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;dashed=1" vertex="1" parent="1">
+          <mxGeometry x="840" y="440" width="200" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="user_title" value="USER ACCESS" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="890" y="445" width="100" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="user_icon" value="" style="shape=actor;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="860" y="470" width="40" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="user_features" value="• Remote Monitoring&#xa;• View Sensor Data&#xa;• Check Actuator Status&#xa;• Configure Thresholds" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=9" vertex="1" parent="1">
+          <mxGeometry x="910" y="470" width="120" height="60" as="geometry"/>
+        </mxCell>
+        
+        <!-- ==================== CONNECTION ARROWS ==================== -->
+        
+        <!-- Sensors to GPIO -->
+        <mxCell id="arr1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656" edge="1" parent="1" source="dht22" target="gpio">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="arr2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#d6b656" edge="1" parent="1" source="mcp3008" target="gpio">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="385"/>
+              <mxPoint x="280" y="173"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Internal RPi flow -->
+        <mxCell id="arr3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#6c8ebf" edge="1" parent="1" source="gpio" target="sensor_reader">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="arr4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6" edge="1" parent="1" source="sensor_reader" target="decision">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="arr5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450" edge="1" parent="1" source="decision" target="actuator_ctrl">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Actuator controller to relays -->
+        <mxCell id="arr6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450" edge="1" parent="1" source="actuator_ctrl" target="relay_mod">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="173"/>
+              <mxPoint x="780" y="168"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Relay to actuators -->
+        <mxCell id="arr7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#b85450" edge="1" parent="1" source="relay_mod" target="pump">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <!-- Cloud connection -->
+        <mxCell id="arr8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;dashed=1" edge="1" parent="1" source="firebase" target="dashboard">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="arr9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#9673a6;dashed=1" edge="1" parent="1" source="dashboard" target="user_box">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="510"/>
+              <mxPoint x="700" y="560"/>
+              <mxPoint x="785" y="560"/>
+              <mxPoint x="785" y="500"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Soil/LDR to MCP3008 -->
+        <mxCell id="arr10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#d6b656;entryX=0.5;entryY=0" edge="1" parent="1" source="soil_sensor" target="mcp3008">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="280"/>
+              <mxPoint x="110" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="arr11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=1;strokeColor=#d6b656;entryX=0.5;entryY=0" edge="1" parent="1" source="ldr_sensor" target="mcp3008">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="110" y="340"/>
+              <mxPoint x="110" y="350"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- ==================== LEGEND ==================== -->
+        <mxCell id="legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="260" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend_title" value="COMPONENT LEGEND" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=12;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="105" y="485" width="130" height="20" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg1" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656" vertex="1" parent="1">
+          <mxGeometry x="55" y="515" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg1_txt" value="Input Sensors" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="90" y="513" width="80" height="18" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366" vertex="1" parent="1">
+          <mxGeometry x="55" y="538" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg2_txt" value="Raspberry Pi" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="90" y="536" width="80" height="18" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450" vertex="1" parent="1">
+          <mxGeometry x="55" y="561" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg3_txt" value="Output Actuators" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="90" y="559" width="90" height="18" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg4" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf" vertex="1" parent="1">
+          <mxGeometry x="55" y="584" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg4_txt" value="Database" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="90" y="582" width="70" height="18" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg5" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6" vertex="1" parent="1">
+          <mxGeometry x="175" y="515" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg5_txt" value="Cloud/Network" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="210" y="513" width="80" height="18" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg6" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00" vertex="1" parent="1">
+          <mxGeometry x="175" y="538" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg6_txt" value="Interface/ADC" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="210" y="536" width="80" height="18" as="geometry"/>
+        </mxCell>
+        
+        <mxCell id="leg7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666" vertex="1" parent="1">
+          <mxGeometry x="175" y="561" width="30" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="leg7_txt" value="Config/User" style="text;html=1;strokeColor=none;fillColor=none;fontSize=10" vertex="1" parent="1">
+          <mxGeometry x="210" y="559" width="70" height="18" as="geometry"/>
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
+

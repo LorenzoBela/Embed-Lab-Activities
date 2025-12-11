@@ -1,0 +1,432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module fritzingVersion="0.9.10" moduleId="smart_greenhouse_sketch">
+    <title>Smart Greenhouse Circuit</title>
+    <author>Smart Greenhouse Project</author>
+    <date>2025-01-15</date>
+    <description>Raspberry Pi-based smart greenhouse monitoring and control system circuit</description>
+    <views>
+        <view name="breadboardView" backgroundColor="#ffffff" gridSize="0.1in" showGrid="1" alignToGrid="1" viewFromBelow="0"/>
+        <view name="schematicView" backgroundColor="#ffffff" gridSize="0.1in" showGrid="1" alignToGrid="1" viewFromBelow="0"/>
+        <view name="pcbView" backgroundColor="#332b2b" gridSize="0.1in" showGrid="1" alignToGrid="1" viewFromBelow="0" autorouteTraceWidth="24"/>
+    </views>
+    <instances>
+        <!-- Raspberry Pi 5 -->
+        <instance moduleIdRef="RaspberryPi5_raspberrypi5" modelIndex="1" path=":/resources/parts/core/RaspberryPi5.fzp">
+            <property name="id" value="RaspberryPi5"/>
+            <title>Raspberry Pi 5</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="200" y="100" z="1"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="200" y="100" z="1"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- DHT22 Temperature/Humidity Sensor -->
+        <instance moduleIdRef="DHT22_dht22" modelIndex="2" path=":/resources/parts/core/DHT22.fzp">
+            <property name="id" value="DHT22"/>
+            <title>DHT22 Sensor</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="50" y="150" z="2"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="50" y="150" z="2"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- MCP3008 ADC -->
+        <instance moduleIdRef="MCP3008_mcp3008" modelIndex="3" path=":/resources/parts/core/MCP3008.fzp">
+            <property name="id" value="MCP3008"/>
+            <title>MCP3008 ADC</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="50" y="300" z="3"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="50" y="300" z="3"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- Soil Moisture Sensor -->
+        <instance moduleIdRef="SoilMoistureSensor_generic" modelIndex="4" path=":/resources/parts/contrib/SoilMoistureSensor.fzp">
+            <property name="id" value="SoilMoisture"/>
+            <title>Soil Moisture Sensor</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="50" y="450" z="4"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="50" y="450" z="4"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- LDR Photoresistor -->
+        <instance moduleIdRef="PhotoresistorModulePartId" modelIndex="5" path=":/resources/parts/core/photoresistor.fzp">
+            <property name="id" value="LDR"/>
+            <property name="resistance" value="10kΩ"/>
+            <title>LDR Light Sensor</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="50" y="520" z="5"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="50" y="520" z="5"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- 10k Resistor for LDR voltage divider -->
+        <instance moduleIdRef="ResistorModuleID" modelIndex="6" path=":/resources/parts/core/resistor.fzp">
+            <property name="id" value="R1"/>
+            <property name="resistance" value="10kΩ"/>
+            <title>R1 - 10kΩ</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="80" y="550" z="6"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="80" y="550" z="6"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- 4-Channel Relay Module -->
+        <instance moduleIdRef="4ChannelRelayModule" modelIndex="7" path=":/resources/parts/contrib/4ChannelRelay.fzp">
+            <property name="id" value="RelayModule"/>
+            <title>4-Channel Relay Module</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="500" y="150" z="7"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="500" y="150" z="7"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- Water Pump (represented as DC Motor) -->
+        <instance moduleIdRef="DCMotor" modelIndex="8" path=":/resources/parts/core/dcmotor.fzp">
+            <property name="id" value="WaterPump"/>
+            <title>Water Pump</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="650" y="150" z="8"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="650" y="150" z="8"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- Ventilation Fan (represented as DC Motor) -->
+        <instance moduleIdRef="DCMotor" modelIndex="9" path=":/resources/parts/core/dcmotor.fzp">
+            <property name="id" value="VentFan"/>
+            <title>Ventilation Fan</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="650" y="250" z="9"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="650" y="250" z="9"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- Grow Light (represented as LED) -->
+        <instance moduleIdRef="LED-generic-5mm" modelIndex="10" path=":/resources/parts/core/LED-5mm.fzp">
+            <property name="id" value="GrowLight"/>
+            <property name="color" value="White"/>
+            <title>Grow Light</title>
+            <views>
+                <breadboardView layer="breadboard">
+                    <geometry x="650" y="350" z="10"/>
+                </breadboardView>
+                <schematicView layer="schematic">
+                    <geometry x="650" y="350" z="10"/>
+                </schematicView>
+            </views>
+        </instance>
+        
+        <!-- Breadboard -->
+        <instance moduleIdRef="breadboardModuleID" modelIndex="11" path=":/resources/parts/core/breadboard.fzp">
+            <property name="id" value="Breadboard1"/>
+            <title>Breadboard</title>
+            <views>
+                <breadboardView layer="breadboardbreadboard">
+                    <geometry x="0" y="0" z="0"/>
+                </breadboardView>
+            </views>
+        </instance>
+    </instances>
+    
+    <connections>
+        <!-- DHT22 Connections -->
+        <!-- DHT22 VCC to RPi 3.3V (Pin 1) -->
+        <connection>
+            <connector name="connector0" connectorId="pin1" layer="breadboard">
+                <connects>
+                    <connect connectorId="3V3" modelIndex="1"/>
+                    <connect connectorId="VCC" modelIndex="2"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- DHT22 GND to RPi GND (Pin 6) -->
+        <connection>
+            <connector name="connector1" connectorId="pin6" layer="breadboard">
+                <connects>
+                    <connect connectorId="GND" modelIndex="1"/>
+                    <connect connectorId="GND" modelIndex="2"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- DHT22 DATA to RPi GPIO4 (Pin 7) -->
+        <connection>
+            <connector name="connector2" connectorId="pin7" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO4" modelIndex="1"/>
+                    <connect connectorId="DATA" modelIndex="2"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 Connections -->
+        <!-- MCP3008 VDD to RPi 3.3V -->
+        <connection>
+            <connector name="connector3" layer="breadboard">
+                <connects>
+                    <connect connectorId="3V3" modelIndex="1"/>
+                    <connect connectorId="VDD" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 VREF to RPi 3.3V -->
+        <connection>
+            <connector name="connector4" layer="breadboard">
+                <connects>
+                    <connect connectorId="3V3" modelIndex="1"/>
+                    <connect connectorId="VREF" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 AGND to GND -->
+        <connection>
+            <connector name="connector5" layer="breadboard">
+                <connects>
+                    <connect connectorId="GND" modelIndex="1"/>
+                    <connect connectorId="AGND" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 DGND to GND -->
+        <connection>
+            <connector name="connector6" layer="breadboard">
+                <connects>
+                    <connect connectorId="GND" modelIndex="1"/>
+                    <connect connectorId="DGND" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 CLK to RPi GPIO11 (SCLK) -->
+        <connection>
+            <connector name="connector7" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO11" modelIndex="1"/>
+                    <connect connectorId="CLK" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 DOUT to RPi GPIO9 (MISO) -->
+        <connection>
+            <connector name="connector8" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO9" modelIndex="1"/>
+                    <connect connectorId="DOUT" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 DIN to RPi GPIO10 (MOSI) -->
+        <connection>
+            <connector name="connector9" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO10" modelIndex="1"/>
+                    <connect connectorId="DIN" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- MCP3008 CS to RPi GPIO8 (CE0) -->
+        <connection>
+            <connector name="connector10" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO8" modelIndex="1"/>
+                    <connect connectorId="CS" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Soil Moisture Sensor to MCP3008 CH0 -->
+        <connection>
+            <connector name="connector11" layer="breadboard">
+                <connects>
+                    <connect connectorId="AO" modelIndex="4"/>
+                    <connect connectorId="CH0" modelIndex="3"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- LDR to MCP3008 CH1 (via voltage divider) -->
+        <connection>
+            <connector name="connector12" layer="breadboard">
+                <connects>
+                    <connect connectorId="leg1" modelIndex="5"/>
+                    <connect connectorId="CH1" modelIndex="3"/>
+                    <connect connectorId="leg1" modelIndex="6"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- LDR other leg to 3.3V -->
+        <connection>
+            <connector name="connector13" layer="breadboard">
+                <connects>
+                    <connect connectorId="leg2" modelIndex="5"/>
+                    <connect connectorId="3V3" modelIndex="1"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Resistor other leg to GND -->
+        <connection>
+            <connector name="connector14" layer="breadboard">
+                <connects>
+                    <connect connectorId="leg2" modelIndex="6"/>
+                    <connect connectorId="GND" modelIndex="1"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay Module Connections -->
+        <!-- Relay VCC to RPi 5V -->
+        <connection>
+            <connector name="connector15" layer="breadboard">
+                <connects>
+                    <connect connectorId="5V" modelIndex="1"/>
+                    <connect connectorId="VCC" modelIndex="7"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay GND to RPi GND -->
+        <connection>
+            <connector name="connector16" layer="breadboard">
+                <connects>
+                    <connect connectorId="GND" modelIndex="1"/>
+                    <connect connectorId="GND" modelIndex="7"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay IN1 to RPi GPIO17 (Water Pump) -->
+        <connection>
+            <connector name="connector17" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO17" modelIndex="1"/>
+                    <connect connectorId="IN1" modelIndex="7"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay IN2 to RPi GPIO27 (Fan) -->
+        <connection>
+            <connector name="connector18" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO27" modelIndex="1"/>
+                    <connect connectorId="IN2" modelIndex="7"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay IN3 to RPi GPIO22 (Grow Light) -->
+        <connection>
+            <connector name="connector19" layer="breadboard">
+                <connects>
+                    <connect connectorId="GPIO22" modelIndex="1"/>
+                    <connect connectorId="IN3" modelIndex="7"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay outputs to actuators -->
+        <!-- Relay NO1 to Water Pump -->
+        <connection>
+            <connector name="connector20" layer="breadboard">
+                <connects>
+                    <connect connectorId="NO1" modelIndex="7"/>
+                    <connect connectorId="positive" modelIndex="8"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay NO2 to Fan -->
+        <connection>
+            <connector name="connector21" layer="breadboard">
+                <connects>
+                    <connect connectorId="NO2" modelIndex="7"/>
+                    <connect connectorId="positive" modelIndex="9"/>
+                </connects>
+            </connector>
+        </connection>
+        
+        <!-- Relay NO3 to Grow Light -->
+        <connection>
+            <connector name="connector22" layer="breadboard">
+                <connects>
+                    <connect connectorId="NO3" modelIndex="7"/>
+                    <connect connectorId="anode" modelIndex="10"/>
+                </connects>
+            </connector>
+        </connection>
+    </connections>
+    
+    <programs/>
+    <notes>
+        <note>
+            <title>Smart Greenhouse Circuit Notes</title>
+            <content>
+GPIO Pin Mapping (BCM):
+- GPIO 4: DHT22 DATA
+- GPIO 8: MCP3008 CS (SPI CE0)
+- GPIO 9: MCP3008 DOUT (SPI MISO)
+- GPIO 10: MCP3008 DIN (SPI MOSI)
+- GPIO 11: MCP3008 CLK (SPI CLK)
+- GPIO 17: Relay IN1 (Water Pump)
+- GPIO 27: Relay IN2 (Ventilation Fan)
+- GPIO 22: Relay IN3 (Grow Light)
+
+MCP3008 Channels:
+- CH0: Soil Moisture Sensor
+- CH1: LDR Light Sensor
+
+Power:
+- 3.3V: DHT22, MCP3008, Sensors
+- 5V: Relay Module
+- External 12V: Actuators (Pump, Fan, Light)
+            </content>
+        </note>
+    </notes>
+</module>
+
